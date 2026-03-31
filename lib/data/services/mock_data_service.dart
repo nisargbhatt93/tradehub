@@ -9,13 +9,15 @@ class MockDataService {
   static const _uuid = Uuid();
 
   static void seedData() {
+    final users = _createUsers();
+    final products = _createProducts(users);
+    
+    // Always update products to ensure images are loaded
+    for (final p in products) HiveService.saveProduct(p);
+
     if (HiveService.isSeeded) return;
 
-    final users = _createUsers();
     for (final u in users) HiveService.saveUser(u);
-
-    final products = _createProducts(users);
-    for (final p in products) HiveService.saveProduct(p);
 
     final chatRooms = _createChatRooms(users, products);
     for (final c in chatRooms) HiveService.saveChatRoom(c);
@@ -107,7 +109,9 @@ class MockDataService {
               'Selling my iPhone 13 Pro Max in excellent condition. Comes with original box, charger, and case. No scratches, screen is perfect. Battery health 91%. Reason for selling: upgrading to 15 Pro.',
           price: 65000,
           category: 'Electronics',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[0].id,
           sellerName: users[0].name,
           sellerAvatar: users[0].avatar,
@@ -125,7 +129,9 @@ class MockDataService {
               'Premium Sony headphones with industry-leading noise cancellation. Used for 6 months, perfect working condition. Comes with original carry case and cables. Sound quality is unmatched.',
           price: 22000,
           category: 'Electronics',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[0].id,
           sellerName: users[0].name,
           sellerAvatar: users[0].avatar,
@@ -143,7 +149,9 @@ class MockDataService {
               'Beautiful Zara floral dress, worn only twice. Perfect for parties and casual outings. Machine washable. Comes from a smoke-free home.',
           price: 2500,
           category: 'Fashion',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[1].id,
           sellerName: users[1].name,
           sellerAvatar: users[1].avatar,
@@ -161,7 +169,9 @@ class MockDataService {
               'Warm H&M puffer jacket, barely used. Perfect for Delhi winters. All zips and buttons work fine. No tears or stains.',
           price: 1800,
           category: 'Fashion',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[1].id,
           sellerName: users[1].name,
           sellerAvatar: users[1].avatar,
@@ -178,7 +188,9 @@ class MockDataService {
               'IKEA ALEX drawer unit in white. 5 drawers, all smooth working. Minor scuffs on the bottom from moving. Self-pickup only from Bangalore.',
           price: 4500,
           category: 'Furniture',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[2].id,
           sellerName: users[2].name,
           sellerAvatar: users[2].avatar,
@@ -195,7 +207,9 @@ class MockDataService {
               'Solid wood study table with attached bookshelf. Very spacious. 3 years old but very well maintained. Suitable for students and home office setup.',
           price: 6000,
           category: 'Furniture',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[2].id,
           sellerName: users[2].name,
           sellerAvatar: users[2].avatar,
@@ -212,7 +226,9 @@ class MockDataService {
               'Complete Harry Potter series by J.K. Rowling, original Bloomsbury edition. All books in excellent condition, no torn pages. A must-have for any book lover!',
           price: 1200,
           category: 'Books',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[3].id,
           sellerName: users[3].name,
           sellerAvatar: users[3].avatar,
@@ -230,7 +246,9 @@ class MockDataService {
               'Classic programming book by Uncle Bob. Lightly used, no highlights. Perfect for software developers looking to improve their craft.',
           price: 400,
           category: 'Books',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[3].id,
           sellerName: users[3].name,
           sellerAvatar: users[3].avatar,
@@ -247,7 +265,9 @@ class MockDataService {
               'Yamaha F310 acoustic guitar in great condition. Perfect for beginners and intermediate players. Comes with bag and extra set of strings. Warm sound, well maintained.',
           price: 8500,
           category: 'Music',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[4].id,
           sellerName: users[4].name,
           sellerAvatar: users[4].avatar,
@@ -265,7 +285,9 @@ class MockDataService {
               'MacBook Air M2 in pristine condition. Used for college work only. Battery cycles: 45. Comes with original charger and box. No scratches. Fast, silent, incredible battery life.',
           price: 85000,
           category: 'Electronics',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[0].id,
           sellerName: users[0].name,
           sellerAvatar: users[0].avatar,
@@ -283,7 +305,9 @@ class MockDataService {
               'Nike Air Max 270 sneakers in white. Size 10 (US). Worn about 4-5 times, still looks almost new. Selling because wrong size ordered.',
           price: 3200,
           category: 'Fashion',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[1].id,
           sellerName: users[1].name,
           sellerAvatar: users[1].avatar,
@@ -300,7 +324,9 @@ class MockDataService {
               'Kindle Paperwhite 11th generation, waterproof, 300 PPI display. Includes original case. Perfect for avid readers. Only 3 months old.',
           price: 9000,
           category: 'Electronics',
-          images: [],
+          images: [
+            'https://images.unsplash.com/photo-1589492477829-5e65395b66cc?auto=format&fit=crop&q=80&w=800'
+          ],
           sellerId: users[3].id,
           sellerName: users[3].name,
           sellerAvatar: users[3].avatar,
