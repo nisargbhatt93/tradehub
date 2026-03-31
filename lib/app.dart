@@ -7,6 +7,9 @@ import 'presentation/screens/auth/splash_screen.dart';
 import 'presentation/screens/auth/login_screen.dart';
 import 'presentation/screens/auth/register_screen.dart';
 import 'presentation/screens/home/navigation_shell.dart';
+import 'presentation/screens/home/create_listing_screen.dart';
+import 'presentation/screens/home/product_detail_screen.dart';
+import 'presentation/screens/search/search_screen.dart';
 
 class TradeHubApp extends StatelessWidget {
   const TradeHubApp({super.key});
@@ -32,7 +35,35 @@ class TradeHubApp extends StatelessWidget {
           path: '/home',
           builder: (context, state) => const NavigationShell(),
         ),
-        // Additional routes for listing detail, chat, checkout, etc. will be added later.
+        GoRoute(
+          path: '/create-listing',
+          builder: (context, state) => const CreateListingScreen(),
+        ),
+        GoRoute(
+          path: '/product/:id',
+          builder: (context, state) => ProductDetailScreen(
+            productId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/search',
+          builder: (context, state) => const SearchScreen(),
+        ),
+        // Placeholder for chat and checkout routes for now
+        GoRoute(
+          path: '/chat/:id',
+          builder: (context, state) => Scaffold(
+            appBar: AppBar(title: const Text('Chat')),
+            body: Center(child: Text('Chat Room ${state.pathParameters['id']}')),
+          ),
+        ),
+        GoRoute(
+          path: '/checkout/:id',
+          builder: (context, state) => Scaffold(
+            appBar: AppBar(title: const Text('Checkout')),
+            body: Center(child: Text('Checkout for product ${state.pathParameters['id']}')),
+          ),
+        ),
       ],
       redirect: (context, state) {
         final authProvider = context.read<AuthProvider>();
