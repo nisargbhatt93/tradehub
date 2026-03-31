@@ -111,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           onTap: () => setState(() => _selectedCategory = category['name']),
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               ),

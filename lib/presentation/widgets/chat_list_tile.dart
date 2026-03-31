@@ -75,7 +75,7 @@ class ChatListTile extends StatelessWidget {
                   padding: const EdgeInsets.all(6),
                   decoration: const BoxDecoration(
                     color: AppColors.primary,
-                    shape: BoxBoxShape.circle,
+                    shape: BoxShape.circle,
                   ),
                   child: Text(
                     room.unreadCount.toString(),

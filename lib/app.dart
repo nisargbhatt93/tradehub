@@ -11,6 +11,11 @@ import 'presentation/screens/home/create_listing_screen.dart';
 import 'presentation/screens/home/product_detail_screen.dart';
 import 'presentation/screens/search/search_screen.dart';
 import 'presentation/screens/chat/chat_room_screen.dart';
+import 'presentation/screens/payment/checkout_screen.dart';
+import 'presentation/screens/payment/payment_success_screen.dart';
+import 'presentation/screens/payment/order_tracking_screen.dart';
+import 'presentation/screens/profile/write_review_screen.dart';
+import 'presentation/screens/profile/my_listings_screen.dart';
 
 class TradeHubApp extends StatelessWidget {
   const TradeHubApp({super.key});
@@ -56,19 +61,42 @@ class TradeHubApp extends StatelessWidget {
             roomId: state.pathParameters['id']!,
           ),
         ),
-        // Placeholder for checkout route for now
         GoRoute(
           path: '/checkout/:id',
-          builder: (context, state) => Scaffold(
-            appBar: AppBar(title: const Text('Checkout')),
-            body: Center(child: Text('Checkout for product ${state.pathParameters['id']}')),
+          builder: (context, state) => CheckoutScreen(
+            productId: state.pathParameters['id']!,
           ),
+        ),
+        GoRoute(
+          path: '/payment-success/:id',
+          builder: (context, state) => PaymentSuccessScreen(
+            orderId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/order-tracking/:id',
+          builder: (context, state) => OrderTrackingScreen(
+            orderId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/write-review/:sellerId',
+          builder: (context, state) => WriteReviewScreen(
+            sellerId: state.pathParameters['sellerId']!,
+            productId: state.uri.queryParameters['productId'],
+            productTitle: state.uri.queryParameters['productTitle'],
+          ),
+        ),
+        GoRoute(
+          path: '/my-listings',
+          builder: (context, state) => const MyListingsScreen(),
         ),
       ],
       redirect: (context, state) {
         final authProvider = context.read<AuthProvider>();
         final bool loggedIn = authProvider.isAuthenticated;
-        final bool isLoggingIn = state.matchedLocation == '/login' || state.matchedLocation == '/register';
+        final bool isLoggingIn =
+            state.matchedLocation == '/login' || state.matchedLocation == '/register';
 
         if (!loggedIn && !isLoggingIn && state.matchedLocation != '/') {
           return '/login';
