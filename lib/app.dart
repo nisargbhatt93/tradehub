@@ -10,6 +10,7 @@ import 'presentation/screens/home/navigation_shell.dart';
 import 'presentation/screens/home/create_listing_screen.dart';
 import 'presentation/screens/home/product_detail_screen.dart';
 import 'presentation/screens/search/search_screen.dart';
+import 'presentation/screens/chat/chat_room_screen.dart';
 
 class TradeHubApp extends StatelessWidget {
   const TradeHubApp({super.key});
@@ -49,14 +50,13 @@ class TradeHubApp extends StatelessWidget {
           path: '/search',
           builder: (context, state) => const SearchScreen(),
         ),
-        // Placeholder for chat and checkout routes for now
         GoRoute(
           path: '/chat/:id',
-          builder: (context, state) => Scaffold(
-            appBar: AppBar(title: const Text('Chat')),
-            body: Center(child: Text('Chat Room ${state.pathParameters['id']}')),
+          builder: (context, state) => ChatRoomScreen(
+            roomId: state.pathParameters['id']!,
           ),
         ),
+        // Placeholder for checkout route for now
         GoRoute(
           path: '/checkout/:id',
           builder: (context, state) => Scaffold(
